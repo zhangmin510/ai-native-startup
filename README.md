@@ -1,23 +1,79 @@
-# AI-Native Startup: The Founder's Playbook
+# AI-Native Startup
 
-A comprehensive guide for founders building AI-native companies from the ground up.
+The companion to **The Founder's Playbook: Building an AI-Native Startup** — a long-form article plus `ai-startup`, a CLI scaffolding tool that turns the playbook into working files inside your repo.
 
-## Contents
+## Two things live here
 
-- [The Founder's Playbook: Building an AI-Native Startup](./the-founders-playbook.md)
+1. **[The Founder's Playbook](./the-founders-playbook.md)** — the article (8 parts + checklist).
+2. **`ai-startup`** — a Python CLI that scaffolds a workspace mirroring the playbook's structure: PRODUCT, EVALS, TEAM, PILOT, PRICING, FLYWHEEL, RISK, DEMO, and a stateful CHECKLIST.
 
-## What's Inside
+---
 
-The playbook covers:
+## Quick start
 
-1. **The AI-Native Mindset** — How AI changes the nature of software and the leverage equation for founders
-2. **Finding Your Wedge** — Identifying the right problem, vertical vs. horizontal strategy, and the 10x rule
-3. **Product Development** — Evals-first development, human-in-the-loop design, and bridging the prototype-to-production gap
-4. **Team and Culture** — Hiring for AI fluency, redefining roles, and building an experimentation culture
-5. **Go-to-Market** — AI-native sales motion, pricing models, and community as distribution
-6. **Economics and Scale** — Unit economics, the data flywheel, and building toward defensibility
-7. **Pitfalls** — The most common mistakes and how to avoid them
-8. **The Founder's Checklist** — A recurring health check across vision, product, GTM, team, and risk
+```bash
+# from this repo, no install needed
+./bin/ai-startup init ../my-startup
+
+# or install and use globally
+pip install -e .
+ai-startup init ../my-startup
+```
+
+This walks you through 5 questions (project name, one-liner, target customer, 10x claim, why now) and generates a workspace populated with templates that mirror the playbook.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `ai-startup init <path>` | Scaffold a new workspace (interactive or `--non-interactive` with flags). |
+| `ai-startup checklist` | Run the founder's health check; updates state in `CHECKLIST.md`. |
+| `ai-startup checklist --show` | Print checklist state without prompting. |
+| `ai-startup next` | Suggest what to focus on this week based on open checklist items. |
+| `ai-startup eval new <workflow>` | Scaffold a new eval case file under `./evals/`. |
+| `ai-startup eval list` | Show all evals defined in the workspace. |
+| `ai-startup pilot new <customer>` | Scaffold a pilot plan under `./pilots/`. |
+
+Run any command with `--help` for full flags.
+
+## What a scaffolded workspace looks like
+
+```
+my-startup/
+├── .ai-startup.json     # context captured at init
+├── README.md            # project map
+├── PRODUCT.md           # the wedge (Playbook Parts I–II)
+├── EVALS.md             # how we know it works (Part III)
+├── TEAM.md              # human/AI boundary (Part IV)
+├── PILOT.md             # pilot plan template (Part V)
+├── PRICING.md           # pricing worksheet (Part V)
+├── FLYWHEEL.md          # data flywheel design (Part VI)
+├── RISK.md              # risk register (Part VII)
+├── DEMO.md              # 10-minute demo script (Part V)
+├── CHECKLIST.md         # founder's health check (Part VIII)
+├── evals/               # one JSON file per eval
+├── pilots/              # one MD file per customer pilot
+└── playbook/            # shared prompts and workflows
+    ├── prompts/
+    └── workflows/
+```
+
+## Try it without installing
+
+```bash
+make demo     # creates a fully populated .demo-workspace/
+make test     # runs the smoke tests
+```
+
+## Development
+
+```bash
+make install   # pip install -e .
+make test      # python -m unittest tests.test_cli
+make clean
+```
+
+Pure standard library — no runtime dependencies. Python ≥ 3.9.
 
 ## License
 

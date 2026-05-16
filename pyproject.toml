@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-startup"
+version = "0.1.0"
+description = "Scaffolding tool for implementing The Founder's Playbook: Building an AI-Native Startup"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "AI-Native Startup Playbook" }]
+keywords = ["ai", "startup", "scaffolding", "founder", "playbook"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Code Generators",
+]
+
+[project.scripts]
+ai-startup = "ai_startup.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zhangmin510/ai-native-startup"
+
+[tool.setuptools]
+packages = ["ai_startup"]
+
+[tool.setuptools.package-data]
+ai_startup = ["templates/*.md", "templates/*.json"]

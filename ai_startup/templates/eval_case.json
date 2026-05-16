@@ -1,0 +1,21 @@
+{
+  "id": "{eval_id}",
+  "workflow": "{workflow}",
+  "created": "{founded_date}",
+  "type": "rubric",
+  "description": "Replace with a one-line description of what this eval verifies.",
+  "cases": [
+    {
+      "input": "Replace with a realistic input from a real customer scenario.",
+      "expected": "Describe what a good output looks like — or an exact value for exact-match evals.",
+      "rubric": {
+        "5": "Excellent — would ship as-is.",
+        "4": "Good — minor edits.",
+        "3": "Acceptable — some rework.",
+        "2": "Poor — significant rework.",
+        "1": "Unusable."
+      },
+      "pass_threshold": 4
+    }
+  ]
+}

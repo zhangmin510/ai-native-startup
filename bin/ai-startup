@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run ai-startup without installing — useful for development.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m ai_startup "$@"
