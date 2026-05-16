@@ -2,10 +2,11 @@
 
 The companion to **The Founder's Playbook: Building an AI-Native Startup** — a long-form article plus `ai-startup`, a CLI scaffolding tool that turns the playbook into working files inside your repo.
 
-## Two things live here
+## Three things live here
 
 1. **[The Founder's Playbook](./the-founders-playbook.md)** — the article (8 parts + checklist).
 2. **`ai-startup`** — a Python CLI that scaffolds a workspace mirroring the playbook's structure: PRODUCT, EVALS, TEAM, PILOT, PRICING, FLYWHEEL, RISK, DEMO, and a stateful CHECKLIST.
+3. **`web/`** — an interactive single-page website: read the playbook in-browser, run the checklist with persistent state, generate a workspace ZIP, and scaffold eval JSON files. No build step. Run `make web` and open <http://localhost:8000>.
 
 ---
 
@@ -61,9 +62,22 @@ my-startup/
 ## Try it without installing
 
 ```bash
-make demo     # creates a fully populated .demo-workspace/
-make test     # runs the smoke tests
+make demo      # creates a fully populated .demo-workspace/
+make test      # runs the CLI smoke tests
+make web       # serves the interactive site on localhost:8000
+make web-test  # runs template smoke tests for the website
 ```
+
+## The interactive website
+
+`make web` boots a static-file server. Open <http://localhost:8000> and you get:
+
+- **Read** — the playbook with a sticky table of contents that highlights as you scroll.
+- **Checklist** — the 16-item founder's health check. Toggling persists to `localStorage`; a progress bar and per-section counts update live.
+- **Scaffold** — answer 5 questions, preview every generated file in tabs, download a real ZIP of your workspace (mirrors what the CLI produces).
+- **Evals** — generate eval JSON files inline (rubric / exact / behavioral) and download them.
+
+Light / dark theme is one click in the topbar; the choice persists. No build step, no framework, no runtime dependencies beyond the two CDN scripts (`marked` for markdown, `jszip` for ZIPs).
 
 ## Development
 

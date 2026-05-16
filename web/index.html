@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Founder's Playbook · Building an AI-Native Startup</title>
+<meta name="description" content="An interactive playbook and scaffolding tool for founders building AI-native startups.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#hero" class="brand" data-route="hero">
+    <span class="logo-dot"></span>
+    <span class="brand-name">AI-Native Startup</span>
+  </a>
+  <nav class="topnav">
+    <a href="#read" data-route="read">Read</a>
+    <a href="#checklist" data-route="checklist">Checklist</a>
+    <a href="#scaffold" data-route="scaffold">Scaffold</a>
+    <a href="#eval" data-route="eval">Evals</a>
+  </nav>
+  <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="hero" class="page active">
+    <div class="hero-inner">
+      <div class="hero-badge">An interactive playbook</div>
+      <h1>The Founder's Playbook</h1>
+      <p class="hero-subtitle">Building an AI-Native Startup</p>
+      <p class="hero-tagline">Eight parts. Sixteen checklist items. A one-click workspace generator. Everything a founder needs to go from idea to operating playbook — in their browser.</p>
+      <div class="hero-cta">
+        <a href="#read" class="btn primary" data-route="read">Read the playbook →</a>
+        <a href="#scaffold" class="btn secondary" data-route="scaffold">Scaffold a workspace</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>8</strong><span>Parts</span></div>
+        <div><strong>16</strong><span>Checklist items</span></div>
+        <div><strong>10</strong><span>Template files</span></div>
+        <div><strong>0</strong><span>Dependencies</span></div>
+      </div>
+      <div class="hero-cards">
+        <a href="#read" class="card" data-route="read">
+          <div class="card-icon">📖</div>
+          <h3>Read</h3>
+          <p>The full playbook with chapter navigation and table of contents.</p>
+        </a>
+        <a href="#checklist" class="card" data-route="checklist">
+          <div class="card-icon">✅</div>
+          <h3>Checklist</h3>
+          <p>Track your founder's health check. Progress saves to your browser.</p>
+        </a>
+        <a href="#scaffold" class="card" data-route="scaffold">
+          <div class="card-icon">⚡</div>
+          <h3>Scaffold</h3>
+          <p>Answer 5 questions, download a ready-to-edit startup workspace as a ZIP.</p>
+        </a>
+        <a href="#eval" class="card" data-route="eval">
+          <div class="card-icon">🧪</div>
+          <h3>Evals</h3>
+          <p>Generate eval case files. Evals come before features.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Read -->
+  <section id="read" class="page">
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>Contents</h3>
+        <ol id="toc-list"><li class="toc-loading">Loading…</li></ol>
+      </aside>
+      <article id="playbook-content" class="markdown">
+        <p class="loading">Loading the playbook…</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section id="checklist" class="page">
+    <div class="page-layout single">
+      <div class="page-head">
+        <h2>Founder's Health Check</h2>
+        <p class="page-sub">From Part VIII of the playbook. Run monthly in early days, quarterly as you scale. State persists in this browser only.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-meta">
+          <strong><span id="progress-done">0</span> / <span id="progress-total">0</span></strong>
+          <span class="progress-label">complete</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <button id="reset-checklist" class="btn-link" type="button">Reset</button>
+      </div>
+      <div id="checklist-sections"></div>
+    </div>
+  </section>
+
+  <!-- Scaffold -->
+  <section id="scaffold" class="page">
+    <div class="page-layout single">
+      <div class="page-head">
+        <h2>Scaffold a Workspace</h2>
+        <p class="page-sub">Answer 5 questions. Download a complete workspace — 10 markdown files mirroring every chapter of the playbook, ready to edit in your repo.</p>
+      </div>
+      <form id="scaffold-form" class="form-card">
+        <label>
+          <span>Project name</span>
+          <input name="project_name" required placeholder="DemoCo" autocomplete="off">
+        </label>
+        <label>
+          <span>One-sentence pitch <em>(what you do, for whom)</em></span>
+          <input name="one_liner" required placeholder="AI clinical documentation for emergency-medicine physicians" autocomplete="off">
+        </label>
+        <label>
+          <span>Target customer <em>(specific role + industry)</em></span>
+          <input name="target_customer" required placeholder="ER physicians at mid-sized hospitals" autocomplete="off">
+        </label>
+        <label>
+          <span>Your 10x claim <em>(the dimension you change by 10x)</em></span>
+          <input name="ten_x_value" required placeholder="Charting time per shift: 90min → 9min" autocomplete="off">
+        </label>
+        <label>
+          <span>Why now? <em>(what changed that makes this possible)</em></span>
+          <input name="why_now" required placeholder="Foundation models can now follow clinical SOAP format" autocomplete="off">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Download workspace.zip</button>
+          <button type="button" id="scaffold-preview-btn" class="btn secondary">Preview files</button>
+        </div>
+      </form>
+      <div id="scaffold-preview" class="preview" hidden>
+        <div class="preview-tabs" id="scaffold-tabs"></div>
+        <pre class="preview-content" id="scaffold-content"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evals -->
+  <section id="eval" class="page">
+    <div class="page-layout single">
+      <div class="page-head">
+        <h2>Eval Scaffolder</h2>
+        <p class="page-sub">From Part III of the playbook. Add an eval before you change a prompt, swap a model, or refactor a pipeline.</p>
+      </div>
+      <form id="eval-form" class="form-card">
+        <label>
+          <span>Workflow this eval covers</span>
+          <input name="workflow" required placeholder="draft SOAP note" autocomplete="off">
+        </label>
+        <label class="row">
+          <span>Eval type</span>
+          <select name="type">
+            <option value="rubric">Rubric (LLM-judged)</option>
+            <option value="exact">Exact match</option>
+            <option value="behavioral">Behavioral / safety</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Starter cases</span>
+          <input name="cases" type="number" min="1" max="20" value="3">
+        </label>
+        <label class="row">
+          <span>Eval ID</span>
+          <input name="eval_id" placeholder="E001" value="E001">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Download eval.json</button>
+          <button type="button" id="eval-preview-btn" class="btn secondary">Preview</button>
+        </div>
+      </form>
+      <div id="eval-preview" class="preview" hidden>
+        <pre class="preview-content" id="eval-content"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built from <a href="../the-founders-playbook.md">The Founder's Playbook</a>. State stays in your browser.</p>
+  <p>Prefer the CLI? <code>pip install -e .</code> then <code>ai-startup init</code>.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
